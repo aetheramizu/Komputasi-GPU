@@ -1,0 +1,9 @@
+# Install PyTorch CPU wheel first on ARM64 Linux:
+#   pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+onnx==1.23.2
+onnxscript==0.7.2
+onnxruntime==1.32.0
+numpy==2.5.5
+matplotlib==3.11.2
+python-docx==1.2.0
+pytest==9.2.0

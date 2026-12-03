@@ -1,0 +1,99 @@
+{
+  "model_name": "SmallLineCNN",
+  "trainable_parameters": 25587,
+  "input_shape": [
+    1,
+    32,
+    32
+  ],
+  "num_classes": 3,
+  "class_names": [
+    "vertical",
+    "horizontal",
+    "diagonal"
+  ],
+  "dataset": {
+    "type": "synthetic_line_patterns",
+    "train_samples": 1200,
+    "test_samples": 300,
+    "train_per_class": 400,
+    "test_per_class": 100,
+    "noise_std": 0.08,
+    "seed": 42
+  },
+  "training": {
+    "device": "cpu",
+    "epochs": 12,
+    "batch_size": 32,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "loss_function": "CrossEntropyLoss",
+    "final_train_loss": 0.001185,
+    "final_train_accuracy": 1.0,
+    "test_loss": 0.000891,
+    "test_accuracy": 1.0,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.538194,
+        "train_accuracy": 0.96
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.100024,
+        "train_accuracy": 1.0
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.025651,
+        "train_accuracy": 1.0
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.013484,
+        "train_accuracy": 1.0
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.008218,
+        "train_accuracy": 1.0
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.006029,
+        "train_accuracy": 0.999167
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.004032,
+        "train_accuracy": 1.0
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.002673,
+        "train_accuracy": 1.0
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.002297,
+        "train_accuracy": 1.0
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.001506,
+        "train_accuracy": 1.0
+      },
+      {
+        "epoch": 11,
+        "train_loss": 0.001354,
+        "train_accuracy": 1.0
+      },
+      {
+        "epoch": 12,
+        "train_loss": 0.001185,
+        "train_accuracy": 1.0
+      }
+    ]
+  },
+  "weights_path": "artifacts/small_line_cnn.pt"
+}

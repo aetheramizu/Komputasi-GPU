@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "num_test_samples": 300,
+  "pytorch_test_accuracy": 1.0,
+  "onnxruntime_test_accuracy": 1.0,
+  "prediction_agreement_count": 300,
+  "prediction_agreement_rate": 1.0,
+  "max_abs_diff": 1.9073486328125e-06,
+  "mean_abs_diff": 2.6186307877651416e-07,
+  "rtol": 0.0001,
+  "atol": 0.0001,
+  "allclose_passed": true,
+  "onnxruntime_active_providers": [
+    "CPUExecutionProvider"
+  ]
+}

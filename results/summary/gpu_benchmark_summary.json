@@ -1,0 +1,867 @@
+{
+  "environment": {
+    "timestamp_utc": "2026-12-03T03:19:44.868838+00:00",
+    "platform": "Google Colab GPU Runtime",
+    "os": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "architecture": "x86_64",
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "logical_cpu_count": 2,
+    "python_version": "3.13.16",
+    "pytorch_version": "2.14.1+cu130",
+    "pytorch_cuda_version": "13.0",
+    "cudnn_version": 92801,
+    "gpu_name": "Tesla T4",
+    "gpu_vram_gib": 14.56,
+    "gpu_compute_capability": "7.5",
+    "nvidia_smi": "Tesla T4, 580.82.07, 15360 MiB, 7.5",
+    "nvcc_version": "Build cuda_13.0.r13.0/compiler.36424714_0",
+    "onnx_version": "1.23.2",
+    "onnxruntime_version": "1.32.0",
+    "onnxruntime_available_providers": [
+      "TensorrtExecutionProvider",
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ]
+  },
+  "protocol": {
+    "timing_mechanism": "time.perf_counter() with explicit torch.cuda.synchronize() before & after timed calls",
+    "rounds": 5,
+    "warmup_iterations_per_round": 20,
+    "order_alternation": true,
+    "timing_boundaries": {
+      "e2e": "Includes Host-to-Device (H2D) transfer, GPU kernel execution, and Device-to-Host (D2H) copy",
+      "device / iobinding": "Excludes PCIe H2D/D2H copy (tensors pre-resident on GPU VRAM)"
+    }
+  },
+  "models": {
+    "SmallLineCNN": {
+      "model_name": "SmallLineCNN",
+      "trainable_parameters": 25587,
+      "input_shape": [
+        1,
+        32,
+        32
+      ],
+      "epochs": 12,
+      "test_accuracy": 1.0,
+      "onnx_opset": 18,
+      "onnx_export_mode": "dynamo",
+      "onnx_file_size_bytes": 121455,
+      "pt_path": "/content/gpu_ai_opt/SmallLineCNN.pt",
+      "onnx_path": "/content/gpu_ai_opt/SmallLineCNN.onnx"
+    },
+    "MediumLineCNN": {
+      "model_name": "MediumLineCNN",
+      "trainable_parameters": 404963,
+      "input_shape": [
+        1,
+        128,
+        128
+      ],
+      "epochs": 8,
+      "test_accuracy": 1.0,
+      "onnx_opset": 18,
+      "onnx_export_mode": "dynamo",
+      "onnx_file_size_bytes": 1641990,
+      "pt_path": "/content/gpu_ai_opt/MediumLineCNN.pt",
+      "onnx_path": "/content/gpu_ai_opt/MediumLineCNN.onnx"
+    }
+  },
+  "correctness": {
+    "SmallLineCNN": {
+      "model_name": "SmallLineCNN",
+      "num_test_samples": 300,
+      "active_ort_providers": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "pytorch_cpu_accuracy": 1.0,
+      "pytorch_cuda_fp32_accuracy": 1.0,
+      "pytorch_cuda_fp16_accuracy": 1.0,
+      "ort_cuda_fp32_accuracy": 1.0,
+      "agreement_ort_vs_pt_cuda_fp32": 300,
+      "agreement_fp16_vs_pt_cuda_fp32": 300,
+      "agreement_gpu_vs_cpu": 300,
+      "max_abs_diff_ort_vs_pt_cuda_fp32": 1.430511474609375e-06,
+      "mean_abs_diff_ort_vs_pt_cuda_fp32": 2.837181227732799e-07,
+      "max_abs_diff_fp16_vs_pt_cuda_fp32": 0.0086822509765625,
+      "max_abs_diff_gpu_vs_cpu": 1.9073486328125e-06,
+      "ort_fp32_allclose_passed": true,
+      "passed": true
+    },
+    "MediumLineCNN": {
+      "model_name": "MediumLineCNN",
+      "num_test_samples": 300,
+      "active_ort_providers": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "pytorch_cpu_accuracy": 1.0,
+      "pytorch_cuda_fp32_accuracy": 1.0,
+      "pytorch_cuda_fp16_accuracy": 1.0,
+      "ort_cuda_fp32_accuracy": 1.0,
+      "agreement_ort_vs_pt_cuda_fp32": 300,
+      "agreement_fp16_vs_pt_cuda_fp32": 300,
+      "agreement_gpu_vs_cpu": 300,
+      "max_abs_diff_ort_vs_pt_cuda_fp32": 1.9073486328125e-06,
+      "mean_abs_diff_ort_vs_pt_cuda_fp32": 3.21202804798304e-07,
+      "max_abs_diff_fp16_vs_pt_cuda_fp32": 0.006511688232421875,
+      "max_abs_diff_gpu_vs_cpu": 4.76837158203125e-06,
+      "ort_fp32_allclose_passed": true,
+      "passed": true
+    }
+  },
+  "benchmarks": {
+    "SmallLineCNN": {
+      "batch_1": {
+        "pytorch_cpu_fp32": {
+          "count": 500,
+          "median_ms": 0.7064400000018622,
+          "mean_ms": 0.7905594879999285,
+          "std_ms": 0.4606790118256773,
+          "iqr_ms": 0.07831950001246923,
+          "q25_ms": 0.6777274999976157,
+          "q75_ms": 0.756047000010085,
+          "min_ms": 0.5941420000112885,
+          "max_ms": 6.063581999995904,
+          "throughput_img_s": 1415.5483834400145,
+          "throughput_type": "derived_single_image_reciprocal",
+          "round_median_std_ms": 0.018549842489485248,
+          "round_medians_ms": [
+            0.688964,
+            0.70041,
+            0.737745,
+            0.703164,
+            0.699747
+          ]
+        },
+        "pytorch_cuda_fp32_e2e": {
+          "count": 500,
+          "median_ms": 0.6329925000017056,
+          "mean_ms": 0.6850748960003443,
+          "std_ms": 0.15360385796176032,
+          "iqr_ms": 0.1627317499881542,
+          "q25_ms": 0.5933677500067347,
+          "q75_ms": 0.7560994999948889,
+          "min_ms": 0.5523009999990336,
+          "max_ms": 2.506413000020302,
+          "throughput_img_s": 1579.7975489398461,
+          "throughput_type": "derived_single_image_reciprocal",
+          "round_median_std_ms": 0.09030947466420805,
+          "round_medians_ms": [
+            0.589201,
+            0.597695,
+            0.613698,
+            0.806842,
+            0.632903
+          ]
+        },
+        "pytorch_cuda_fp32_device": {
+          "count": 500,
+          "median_ms": 0.5315825000025143,
+          "mean_ms": 0.6020267019989092,
+          "std_ms": 0.17449214626391296,
+          "iqr_ms": 0.1111612499684611,
+          "q25_ms": 0.5095390000136035,
+          "q75_ms": 0.6207002499820646,
+          "min_ms": 0.4690259999904356,
+          "max_ms": 2.5901539999892975,
+          "throughput_img_s": 1881.1755465901722,
+          "throughput_type": "derived_single_image_reciprocal",
+          "round_median_std_ms": 0.11065827062875656,
+          "round_medians_ms": [
+            0.51225,
+            0.518557,
+            0.540018,
+            0.767679,
+            0.514989
+          ]
+        },
+        "pytorch_cuda_fp16_device": {
+          "count": 500,
+          "median_ms": 0.6524194999997235,
+          "mean_ms": 0.7091409080000517,
+          "std_ms": 0.14848323645824268,
+          "iqr_ms": 0.16418449999378026,
+          "q25_ms": 0.6069247499951302,
+          "q75_ms": 0.7711092499889105,
+          "min_ms": 0.5618410000067797,
+          "max_ms": 1.6227690000221173,
+          "throughput_img_s": 1532.7561484603445,
+          "throughput_type": "derived_single_image_reciprocal",
+          "round_median_std_ms": 0.07524510109291574,
+          "round_medians_ms": [
+            0.633269,
+            0.725673,
+            0.616964,
+            0.782858,
+            0.617236
+          ]
+        },
+        "ort_cuda_fp32_e2e": {
+          "count": 500,
+          "median_ms": 0.2603785000019343,
+          "mean_ms": 0.2796374680010558,
+          "std_ms": 0.05582466216612001,
+          "iqr_ms": 0.04860450001586969,
+          "q25_ms": 0.2500662500040107,
+          "q75_ms": 0.2986707500198804,
+          "min_ms": 0.21523499998465923,
+          "max_ms": 0.7597959999827708,
+          "throughput_img_s": 3840.562872866121,
+          "throughput_type": "derived_single_image_reciprocal",
+          "round_median_std_ms": 0.03251447438749398,
+          "round_medians_ms": [
+            0.240814,
+            0.256606,
+            0.257242,
+            0.323219,
+            0.253518
+          ]
+        },
+        "ort_cuda_fp32_iobinding": {
+          "count": 500,
+          "median_ms": 0.23098600000537317,
+          "mean_ms": 0.2601935379997826,
+          "std_ms": 0.07476270810747203,
+          "iqr_ms": 0.08394899999331074,
+          "q25_ms": 0.20945100000346883,
+          "q75_ms": 0.29339999999677957,
+          "min_ms": 0.17961199998239863,
+          "max_ms": 0.8467469999970945,
+          "throughput_img_s": 4329.2667087041555,
+          "throughput_type": "derived_single_image_reciprocal",
+          "round_median_std_ms": 0.057014821592636905,
+          "round_medians_ms": [
+            0.208421,
+            0.21154,
+            0.34225,
+            0.259987,
+            0.215113
+          ]
+        }
+      },
+      "batch_32": {
+        "pytorch_cpu_fp32": {
+          "count": 250,
+          "median_ms": 7.199227000015185,
+          "mean_ms": 12.248467319998781,
+          "std_ms": 14.89539938552886,
+          "iqr_ms": 1.0635029999832568,
+          "q25_ms": 6.990609250017599,
+          "q75_ms": 8.054112250000856,
+          "min_ms": 6.6104779999989205,
+          "max_ms": 80.0468490000128,
+          "throughput_img_s": 2612.2055592096863,
+          "throughput_type": "sustained_batch_throughput",
+          "round_median_std_ms": 5.070435305416464,
+          "round_medians_ms": [
+            7.166246,
+            7.208019,
+            7.028695,
+            18.455828,
+            7.073491
+          ]
+        },
+        "pytorch_cuda_fp32_e2e": {
+          "count": 250,
+          "median_ms": 0.6604110000125729,
+          "mean_ms": 0.6871041039996726,
+          "std_ms": 0.08998293334210566,
+          "iqr_ms": 0.07190450001104409,
+          "q25_ms": 0.6408707499971911,
+          "q75_ms": 0.7127752500082352,
+          "min_ms": 0.6058529999961593,
+          "max_ms": 1.2400640000009844,
+          "throughput_img_s": 45727.93275854201,
+          "throughput_type": "sustained_batch_throughput",
+          "round_median_std_ms": 0.007819796658032986,
+          "round_medians_ms": [
+            0.657653,
+            0.667881,
+            0.664083,
+            0.647255,
+            0.658592
+          ]
+        },
+        "pytorch_cuda_fp32_device": {
+          "count": 250,
+          "median_ms": 0.5340265000057798,
+          "mean_ms": 0.5670052199993734,
+          "std_ms": 0.10293457713093879,
+          "iqr_ms": 0.06132024999061514,
+          "q25_ms": 0.5181482500091761,
+          "q75_ms": 0.5794684999997912,
+          "min_ms": 0.4811569999958465,
+          "max_ms": 1.21181500000489,
+          "throughput_img_s": 55152.37978624647,
+          "throughput_type": "sustained_batch_throughput",
+          "round_median_std_ms": 0.025668783657203646,
+          "round_medians_ms": [
+            0.526948,
+            0.540437,
+            0.586729,
+            0.524355,
+            0.532272
+          ]
+        },
+        "pytorch_cuda_fp16_device": {
+          "count": 250,
+          "median_ms": 0.6410289999934093,
+          "mean_ms": 0.664813075999632,
+          "std_ms": 0.09326808793983137,
+          "iqr_ms": 0.05688724998975658,
+          "q25_ms": 0.6214702500102476,
+          "q75_ms": 0.6783575000000042,
+          "min_ms": 0.5790559999923062,
+          "max_ms": 1.2287919999778296,
+          "throughput_img_s": 47178.26835916393,
+          "throughput_type": "sustained_batch_throughput",
+          "round_median_std_ms": 0.016054895518278357,
+          "round_medians_ms": [
+            0.629177,
+            0.643428,
+            0.649493,
+            0.621141,
+            0.661466
+          ]
+        },
+        "ort_cuda_fp32_e2e": {
+          "count": 250,
+          "median_ms": 0.4915750000122898,
+          "mean_ms": 0.5021735720001743,
+          "std_ms": 0.062132789895551,
+          "iqr_ms": 0.021297250007989987,
+          "q25_ms": 0.4825372499936975,
+          "q75_ms": 0.5038345000016875,
+          "min_ms": 0.47379300002603486,
+          "max_ms": 1.322355000013431,
+          "throughput_img_s": 62292.092355250024,
+          "throughput_type": "sustained_batch_throughput",
+          "round_median_std_ms": 0.004944356077382946,
+          "round_medians_ms": [
+            0.485401,
+            0.499086,
+            0.489792,
+            0.49103,
+            0.491191
+          ]
+        },
+        "ort_cuda_fp32_iobinding": {
+          "count": 250,
+          "median_ms": 0.4121645000054741,
+          "mean_ms": 0.4216056919992752,
+          "std_ms": 0.03343316868030926,
+          "iqr_ms": 0.013826249997350715,
+          "q25_ms": 0.4083492499944441,
+          "q75_ms": 0.4221754999917948,
+          "min_ms": 0.4027699999937795,
+          "max_ms": 0.7107139999789069,
+          "throughput_img_s": 73967.63669953577,
+          "throughput_type": "sustained_batch_throughput",
+          "round_median_std_ms": 0.003866731539107812,
+          "round_medians_ms": [
+            0.408331,
+            0.413575,
+            0.418733,
+            0.410793,
+            0.413014
+          ]
+        }
+      },
+      "batch_256": {
+        "pytorch_cpu_fp32": {
+          "count": 150,
+          "median_ms": 68.31919299999356,
+          "mean_ms": 87.13181734666611,
+          "std_ms": 36.24836907968831,
+          "iqr_ms": 30.688108500008582,
+          "q25_ms": 65.81478249999151,
+          "q75_ms": 96.50289100000009,
+          "min_ms": 49.969672999992554,
+          "max_ms": 186.02286899999854,
+          "throughput_img_s": 2937.9773271942345,
+          "throughput_type": "sustained_batch_throughput",
+          "round_median_std_ms": 27.627897462727542,
+          "round_medians_ms": [
+            66.789677,
+            103.774182,
+            66.332281,
+            126.59234,
+            67.724826
+          ]
+        },
+        "pytorch_cuda_fp32_e2e": {
+          "count": 150,
+          "median_ms": 2.1651519999892344,
+          "mean_ms": 2.1797485199999755,
+          "std_ms": 0.09183084387761623,
+          "iqr_ms": 0.06580224999197526,
+          "q25_ms": 2.1431557500051213,
+          "q75_ms": 2.2089579999970965,
+          "min_ms": 2.0289660000116783,
+          "max_ms": 2.510174000008192,
+          "throughput_img_s": 116590.51408465244,
+          "throughput_type": "sustained_batch_throughput",
+          "round_median_std_ms": 0.08162296759856608,
+          "round_medians_ms": [
+            2.159751,
+            2.057026,
+            2.287114,
+            2.163942,
+            2.176027
+          ]
+        },
+        "pytorch_cuda_fp32_device": {
+          "count": 150,
+          "median_ms": 1.6938324999955512,
+          "mean_ms": 1.7109596533344984,
+          "std_ms": 0.048751955020301406,
+          "iqr_ms": 0.062399000029245144,
+          "q25_ms": 1.6749337499888384,
+          "q75_ms": 1.7373327500180835,
+          "min_ms": 1.6646570000204974,
+          "max_ms": 1.9361049999986335,
+          "throughput_img_s": 147782.80988506268,
+          "throughput_type": "sustained_batch_throughput",
+          "round_median_std_ms": 0.03581248480408328,
+          "round_medians_ms": [
+            1.675695,
+            1.684022,
+            1.760922,
+            1.7033,
+            1.6763
+          ]
+        },
+        "pytorch_cuda_fp16_device": {
+          "count": 150,
+          "median_ms": 1.2678470000082598,
+          "mean_ms": 1.279647280000707,
+          "std_ms": 0.0394988827209808,
+          "iqr_ms": 0.04338799998038212,
+          "q25_ms": 1.2549695000103611,
+          "q75_ms": 1.2983574999907432,
+          "min_ms": 1.2382809999849087,
+          "max_ms": 1.4719540000101006,
+          "throughput_img_s": 197237.03478913713,
+          "throughput_type": "sustained_batch_throughput",
+          "round_median_std_ms": 0.02434145229830176,
+          "round_medians_ms": [
+            1.250944,
+            1.258471,
+            1.311878,
+            1.277243,
+            1.260774
+          ]
+        },
+        "ort_cuda_fp32_e2e": {
+          "count": 150,
+          "median_ms": 1.977093999997237,
+          "mean_ms": 1.9922138333331911,
+          "std_ms": 0.05677533189675597,
+          "iqr_ms": 0.07051250000955633,
+          "q25_ms": 1.9504209999894329,
+          "q75_ms": 2.020933499998989,
+          "min_ms": 1.9274020000068504,
+          "max_ms": 2.213466000000608,
+          "throughput_img_s": 127582.50114962252,
+          "throughput_type": "sustained_batch_throughput",
+          "round_median_std_ms": 0.03703025227299097,
+          "round_medians_ms": [
+            1.949436,
+            1.951926,
+            2.03444,
+            1.996245,
+            1.956289
+          ]
+        },
+        "ort_cuda_fp32_iobinding": {
+          "count": 150,
+          "median_ms": 1.6514685000004192,
+          "mean_ms": 1.6587725600019592,
+          "std_ms": 0.03738707064075084,
+          "iqr_ms": 0.027236999983415444,
+          "q25_ms": 1.6382407500117324,
+          "q75_ms": 1.6654777499951479,
+          "min_ms": 1.6250850000005812,
+          "max_ms": 1.859185000000707,
+          "throughput_img_s": 153109.5887623328,
+          "throughput_type": "sustained_batch_throughput",
+          "round_median_std_ms": 0.012448061491356386,
+          "round_medians_ms": [
+            1.63873,
+            1.645088,
+            1.664541,
+            1.661726,
+            1.639051
+          ]
+        }
+      }
+    },
+    "MediumLineCNN": {
+      "batch_1": {
+        "pytorch_cpu_fp32": {
+          "count": 150,
+          "median_ms": 10.886246499993035,
+          "mean_ms": 20.010168233332593,
+          "std_ms": 22.37702203357995,
+          "iqr_ms": 9.605564749989526,
+          "q25_ms": 10.394683500003055,
+          "q75_ms": 20.00024824999258,
+          "min_ms": 9.776872000003323,
+          "max_ms": 108.99854500001993,
+          "throughput_img_s": 91.85902597379544,
+          "throughput_type": "derived_single_image_reciprocal",
+          "round_median_std_ms": 8.368014019444878,
+          "round_medians_ms": [
+            10.421787,
+            17.275819,
+            29.636934,
+            10.4237,
+            10.437591
+          ]
+        },
+        "pytorch_cuda_fp32_e2e": {
+          "count": 500,
+          "median_ms": 0.7527069999895275,
+          "mean_ms": 0.7765190900003063,
+          "std_ms": 0.08301073762880913,
+          "iqr_ms": 0.049024500022198936,
+          "q25_ms": 0.7370894999851885,
+          "q75_ms": 0.7861140000073874,
+          "min_ms": 0.6982849999985774,
+          "max_ms": 1.394281999978375,
+          "throughput_img_s": 1328.5381961558921,
+          "throughput_type": "derived_single_image_reciprocal",
+          "round_median_std_ms": 0.010846579640383614,
+          "round_medians_ms": [
+            0.755418,
+            0.757271,
+            0.747242,
+            0.739781,
+            0.768514
+          ]
+        },
+        "pytorch_cuda_fp32_device": {
+          "count": 500,
+          "median_ms": 0.650828499999534,
+          "mean_ms": 0.6864955620004025,
+          "std_ms": 0.10860006873086302,
+          "iqr_ms": 0.06257524997721475,
+          "q25_ms": 0.6284390000104167,
+          "q75_ms": 0.6910142499876315,
+          "min_ms": 0.5890019999981178,
+          "max_ms": 1.402497000015046,
+          "throughput_img_s": 1536.5030879881813,
+          "throughput_type": "derived_single_image_reciprocal",
+          "round_median_std_ms": 0.011542553901694228,
+          "round_medians_ms": [
+            0.630513,
+            0.655597,
+            0.643229,
+            0.656248,
+            0.65694
+          ]
+        },
+        "pytorch_cuda_fp16_device": {
+          "count": 500,
+          "median_ms": 0.7702380000011999,
+          "mean_ms": 0.8239566740001578,
+          "std_ms": 0.15583659684008552,
+          "iqr_ms": 0.07984799998439485,
+          "q25_ms": 0.7518079999968563,
+          "q75_ms": 0.8316559999812512,
+          "min_ms": 0.7075139999983548,
+          "max_ms": 2.033056999977134,
+          "throughput_img_s": 1298.3000059701574,
+          "throughput_type": "derived_single_image_reciprocal",
+          "round_median_std_ms": 0.02432379699880443,
+          "round_medians_ms": [
+            0.75135,
+            0.757554,
+            0.769181,
+            0.786034,
+            0.811708
+          ]
+        },
+        "ort_cuda_fp32_e2e": {
+          "count": 500,
+          "median_ms": 0.5376845000029107,
+          "mean_ms": 0.5461186479999469,
+          "std_ms": 0.03142797244596439,
+          "iqr_ms": 0.01721550000155503,
+          "q25_ms": 0.5320364999974458,
+          "q75_ms": 0.5492519999990009,
+          "min_ms": 0.5225989999928515,
+          "max_ms": 0.819135000000415,
+          "throughput_img_s": 1859.8267199344348,
+          "throughput_type": "derived_single_image_reciprocal",
+          "round_median_std_ms": 0.003232972191823855,
+          "round_medians_ms": [
+            0.53619,
+            0.538562,
+            0.535484,
+            0.536094,
+            0.543318
+          ]
+        },
+        "ort_cuda_fp32_iobinding": {
+          "count": 500,
+          "median_ms": 0.48758150001049216,
+          "mean_ms": 0.49643056999951796,
+          "std_ms": 0.03087748227185458,
+          "iqr_ms": 0.020800749972238464,
+          "q25_ms": 0.4797382500143499,
+          "q75_ms": 0.5005389999865884,
+          "min_ms": 0.47221400001262737,
+          "max_ms": 0.8412930000076813,
+          "throughput_img_s": 2050.939176278184,
+          "throughput_type": "derived_single_image_reciprocal",
+          "round_median_std_ms": 0.006747370868876973,
+          "round_medians_ms": [
+            0.479087,
+            0.491833,
+            0.482348,
+            0.495559,
+            0.485882
+          ]
+        }
+      },
+      "batch_32": {
+        "pytorch_cpu_fp32": {
+          "count": 25,
+          "median_ms": 426.241589,
+          "mean_ms": 427.2320458399986,
+          "std_ms": 21.528453974376294,
+          "iqr_ms": 24.767494999991868,
+          "q25_ms": 410.76651500000594,
+          "q75_ms": 435.5340099999978,
+          "min_ms": 402.68267600001195,
+          "max_ms": 494.3839010000204,
+          "throughput_img_s": 74.90005004952421,
+          "throughput_type": "sustained_batch_throughput",
+          "round_median_std_ms": 8.244560367716693,
+          "round_medians_ms": [
+            412.631497,
+            426.241589,
+            428.877236,
+            413.492746,
+            428.816314
+          ]
+        },
+        "pytorch_cuda_fp32_e2e": {
+          "count": 250,
+          "median_ms": 6.164507999983471,
+          "mean_ms": 6.220574140000053,
+          "std_ms": 0.20364500400831081,
+          "iqr_ms": 0.1702469999997902,
+          "q25_ms": 6.099937500003705,
+          "q75_ms": 6.270184500003495,
+          "min_ms": 5.890152999995735,
+          "max_ms": 7.037405000005492,
+          "throughput_img_s": 5131.8702145122,
+          "throughput_type": "sustained_batch_throughput",
+          "round_median_std_ms": 0.07725833408304039,
+          "round_medians_ms": [
+            6.172532,
+            6.090087,
+            6.25499,
+            6.118831,
+            6.25983
+          ]
+        },
+        "pytorch_cuda_fp32_device": {
+          "count": 250,
+          "median_ms": 5.628574499993988,
+          "mean_ms": 5.585133952000319,
+          "std_ms": 0.12623954001146873,
+          "iqr_ms": 0.13232899998882885,
+          "q25_ms": 5.524108500004843,
+          "q75_ms": 5.656437499993672,
+          "min_ms": 5.297960999996576,
+          "max_ms": 6.550754999977926,
+          "throughput_img_s": 5697.827640891981,
+          "throughput_type": "sustained_batch_throughput",
+          "round_median_std_ms": 0.045637786079247455,
+          "round_medians_ms": [
+            5.588079,
+            5.54768,
+            5.636126,
+            5.641917,
+            5.658645
+          ]
+        },
+        "pytorch_cuda_fp16_device": {
+          "count": 250,
+          "median_ms": 3.3572700000092937,
+          "mean_ms": 3.2952894599994806,
+          "std_ms": 0.18198186271771827,
+          "iqr_ms": 0.23396975001332976,
+          "q25_ms": 3.164002999994864,
+          "q75_ms": 3.3979727500081935,
+          "min_ms": 2.995339999984026,
+          "max_ms": 4.941338999998379,
+          "throughput_img_s": 9633.960071489248,
+          "throughput_type": "sustained_batch_throughput",
+          "round_median_std_ms": 0.018888687257906905,
+          "round_medians_ms": [
+            3.355472,
+            3.342445,
+            3.349164,
+            3.365639,
+            3.390851
+          ]
+        },
+        "ort_cuda_fp32_e2e": {
+          "count": 250,
+          "median_ms": 5.790554000000725,
+          "mean_ms": 5.777015539999866,
+          "std_ms": 0.12899145009128773,
+          "iqr_ms": 0.07230474999886383,
+          "q25_ms": 5.753045749990804,
+          "q75_ms": 5.825350499989668,
+          "min_ms": 5.474727000006396,
+          "max_ms": 6.6692479999801435,
+          "throughput_img_s": 5524.299590213498,
+          "throughput_type": "sustained_batch_throughput",
+          "round_median_std_ms": 0.03216927780549573,
+          "round_medians_ms": [
+            5.780673,
+            5.764121,
+            5.79444,
+            5.792513,
+            5.84961
+          ]
+        },
+        "ort_cuda_fp32_iobinding": {
+          "count": 250,
+          "median_ms": 5.410462499995106,
+          "mean_ms": 5.358038739999984,
+          "std_ms": 0.1346971022624845,
+          "iqr_ms": 0.07865800000672607,
+          "q25_ms": 5.354580000002329,
+          "q75_ms": 5.433238000009055,
+          "min_ms": 4.978679000004149,
+          "max_ms": 5.585893000016995,
+          "throughput_img_s": 5956.133320804678,
+          "throughput_type": "sustained_batch_throughput",
+          "round_median_std_ms": 0.030453153200031922,
+          "round_medians_ms": [
+            5.416541,
+            5.366723,
+            5.406173,
+            5.416661,
+            5.451802
+          ]
+        }
+      },
+      "batch_128": {
+        "pytorch_cuda_fp32_e2e": {
+          "count": 150,
+          "median_ms": 34.169146999971645,
+          "mean_ms": 34.27015727999844,
+          "std_ms": 1.1802083674335446,
+          "iqr_ms": 1.3904572499683354,
+          "q25_ms": 33.650876000010044,
+          "q75_ms": 35.04133324997838,
+          "min_ms": 29.962238999985402,
+          "max_ms": 37.148056999967594,
+          "throughput_img_s": 3733.2496735933205,
+          "throughput_type": "sustained_batch_throughput",
+          "round_median_std_ms": 0.7699446076404065,
+          "round_medians_ms": [
+            33.505876,
+            33.904008,
+            33.919421,
+            35.127879,
+            35.169956
+          ]
+        },
+        "pytorch_cuda_fp32_device": {
+          "count": 150,
+          "median_ms": 33.11850899999058,
+          "mean_ms": 33.164437140000594,
+          "std_ms": 1.4035372113637485,
+          "iqr_ms": 1.418213499995602,
+          "q25_ms": 32.55430874998666,
+          "q75_ms": 33.97252224998226,
+          "min_ms": 27.834046000009494,
+          "max_ms": 36.04824999996481,
+          "throughput_img_s": 3855.0085374314,
+          "throughput_type": "sustained_batch_throughput",
+          "round_median_std_ms": 0.9577472939973226,
+          "round_medians_ms": [
+            32.235847,
+            32.824086,
+            33.089067,
+            33.759329,
+            34.734861
+          ]
+        },
+        "pytorch_cuda_fp16_device": {
+          "count": 150,
+          "median_ms": 12.999799499965548,
+          "mean_ms": 12.889660273331552,
+          "std_ms": 0.7812657102525601,
+          "iqr_ms": 0.6605585000087899,
+          "q25_ms": 12.729050500020378,
+          "q75_ms": 13.389609000029168,
+          "min_ms": 10.888402999995606,
+          "max_ms": 14.096526000002996,
+          "throughput_img_s": 9906.779521444978,
+          "throughput_type": "sustained_batch_throughput",
+          "round_median_std_ms": 0.337408550985609,
+          "round_medians_ms": [
+            12.722612,
+            12.93755,
+            12.999799,
+            13.257033,
+            13.601935
+          ]
+        },
+        "ort_cuda_fp32_e2e": {
+          "count": 150,
+          "median_ms": 33.65035199999511,
+          "mean_ms": 33.696924806667994,
+          "std_ms": 1.3819853920424392,
+          "iqr_ms": 1.2541844999987006,
+          "q25_ms": 33.15524175000917,
+          "q75_ms": 34.40942625000787,
+          "min_ms": 28.50153400004274,
+          "max_ms": 36.28230200001781,
+          "throughput_img_s": 3796.489764891103,
+          "throughput_type": "sustained_batch_throughput",
+          "round_median_std_ms": 1.0083888429841799,
+          "round_medians_ms": [
+            32.823804,
+            33.328641,
+            33.554933,
+            33.770355,
+            35.482745
+          ]
+        },
+        "ort_cuda_fp32_iobinding": {
+          "count": 150,
+          "median_ms": 33.27693450000879,
+          "mean_ms": 32.96684349333683,
+          "std_ms": 1.8304692530822941,
+          "iqr_ms": 1.8844640000281743,
+          "q25_ms": 31.963949499981936,
+          "q75_ms": 33.84841350001011,
+          "min_ms": 26.542688000006365,
+          "max_ms": 36.2304189999918,
+          "throughput_img_s": 3880.8015734123246,
+          "throughput_type": "sustained_batch_throughput",
+          "round_median_std_ms": 1.3659949717323783,
+          "round_medians_ms": [
+            31.893399,
+            32.027356,
+            33.319749,
+            33.689931,
+            35.232838
+          ]
+        }
+      }
+    }
+  }
+}

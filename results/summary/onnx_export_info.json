@@ -1,0 +1,64 @@
+{
+  "onnx_path": "artifacts/small_line_cnn.onnx",
+  "file_size_bytes": 123930,
+  "opset_version": 18,
+  "export_mode": "dynamo",
+  "ir_version": 10,
+  "input_name": "input",
+  "input_shape": [
+    "batch_size",
+    "1",
+    "32",
+    "32"
+  ],
+  "output_name": "logits",
+  "output_shape": [
+    "batch_size",
+    "3"
+  ],
+  "available_providers": [
+    "AzureExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "active_providers": [
+    "CPUExecutionProvider"
+  ],
+  "validated_batch_shapes": {
+    "batch_1": {
+      "input_shape": [
+        1,
+        1,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        3
+      ]
+    },
+    "batch_8": {
+      "input_shape": [
+        8,
+        1,
+        32,
+        32
+      ],
+      "output_shape": [
+        8,
+        3
+      ]
+    },
+    "batch_32": {
+      "input_shape": [
+        32,
+        1,
+        32,
+        32
+      ],
+      "output_shape": [
+        32,
+        3
+      ]
+    }
+  }
+}

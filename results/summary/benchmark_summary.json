@@ -1,0 +1,143 @@
+{
+  "environment": {
+    "timestamp_utc": "2026-12-03T02:51:20.585760+00:00",
+    "os": "Ubuntu 24.04.5 LTS",
+    "kernel": "7.0.0-1016-oracle",
+    "architecture": "aarch64",
+    "cpu_model": "Neoverse-N1",
+    "logical_cpu_count": 4,
+    "ram_total_gib": 23.41,
+    "disk_total_gib": 192.69,
+    "disk_free_gib": 129.63,
+    "nvidia_smi_available": false,
+    "nvcc_available": false,
+    "python_version": "3.12.3",
+    "pytorch_version": "2.15.0+cpu",
+    "pytorch_cuda_available": false,
+    "onnx_version": "1.23.2",
+    "onnxruntime_version": "1.32.0",
+    "onnxruntime_available_providers": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "onnxruntime_active_providers": [
+      "CPUExecutionProvider"
+    ],
+    "execution_mode_label": "CPU-based inference runtime optimization (no compatible GPU available)",
+    "configured_threads": {
+      "pytorch_num_threads": 4,
+      "onnxruntime_intra_op_num_threads": 4,
+      "onnxruntime_inter_op_num_threads": 1
+    }
+  },
+  "protocol": {
+    "timing_mechanism": "time.perf_counter()",
+    "timing_boundary": "Steady-state forward pass only: torch.inference_mode() model(x_tensor) for PyTorch Eager; session.run([output_name], {input_name: x_np}) for ONNX Runtime. Excludes model loading, ONNX export, dataset generation, and disk I/O.",
+    "warmup_iterations_per_round": 20,
+    "single_image_timed_iterations_per_round": 100,
+    "batch_size": 32,
+    "batch_timed_iterations_per_round": 50,
+    "rounds": 5,
+    "order_alternation": true
+  },
+  "correctness": {
+    "passed": true,
+    "num_test_samples": 300,
+    "pytorch_test_accuracy": 1.0,
+    "onnxruntime_test_accuracy": 1.0,
+    "prediction_agreement_count": 300,
+    "prediction_agreement_rate": 1.0,
+    "max_abs_diff": 1.9073486328125e-06,
+    "mean_abs_diff": 2.6186307877651416e-07,
+    "rtol": 0.0001,
+    "atol": 0.0001,
+    "allclose_passed": true,
+    "onnxruntime_active_providers": [
+      "CPUExecutionProvider"
+    ]
+  },
+  "single_image": {
+    "batch_size": 1,
+    "throughput_definition": "Derived reciprocal of median single-image latency (1000 / median_ms)",
+    "pytorch_eager": {
+      "count": 500,
+      "median_ms": 0.5759054329246283,
+      "mean_ms": 0.5971621694043279,
+      "std_ms": 0.1746540195018293,
+      "iqr_ms": 0.05958141991868615,
+      "q25_ms": 0.5399142974056304,
+      "q75_ms": 0.5994957173243165,
+      "min_ms": 0.516644911840558,
+      "max_ms": 3.189388895407319,
+      "derived_throughput_img_s": 1736.3961908150209,
+      "round_median_std_ms": 0.005598546239873385,
+      "round_medians_ms": [
+        0.584505,
+        0.569425,
+        0.573985,
+        0.575165,
+        0.573205
+      ]
+    },
+    "onnxruntime_cpu": {
+      "count": 500,
+      "median_ms": 0.09518058504909277,
+      "mean_ms": 0.11388360755518079,
+      "std_ms": 0.07283368323015647,
+      "iqr_ms": 0.013860117178410292,
+      "q25_ms": 0.09332085028290749,
+      "q75_ms": 0.10718096746131778,
+      "min_ms": 0.09019998833537102,
+      "max_ms": 1.1836900375783443,
+      "derived_throughput_img_s": 10506.344329405145,
+      "round_median_std_ms": 0.0050690630297916,
+      "round_medians_ms": [
+        0.093821,
+        0.094701,
+        0.105641,
+        0.095041,
+        0.093901
+      ]
+    },
+    "comparison": {
+      "speedup": 6.050660779481284,
+      "latency_reduction_pct": 83.47287946812102,
+      "throughput_improvement_pct": 505.0660779481283
+    }
+  },
+  "batch_inference": {
+    "batch_size": 32,
+    "throughput_definition": "Sustained batch throughput = (batch_size * total_batches) / total_timed_seconds",
+    "pytorch_eager": {
+      "count": 250,
+      "median_ms": 4.187978454865515,
+      "mean_ms": 4.602016743272543,
+      "std_ms": 1.3777512482170713,
+      "iqr_ms": 0.27246226090937853,
+      "q25_ms": 4.118297889363021,
+      "q75_ms": 4.390760150272399,
+      "min_ms": 4.038477083668113,
+      "max_ms": 12.99535809084773,
+      "sustained_throughput_img_s": 6950.80860365454,
+      "total_timed_seconds": 1.1509452289901674
+    },
+    "onnxruntime_cpu": {
+      "count": 250,
+      "median_ms": 1.7030354356393218,
+      "mean_ms": 1.7445775149390101,
+      "std_ms": 0.13084174014166616,
+      "iqr_ms": 0.07180083775892854,
+      "q25_ms": 1.6711452044546604,
+      "q75_ms": 1.742946042213589,
+      "min_ms": 1.6338550485670567,
+      "max_ms": 2.4964630138128996,
+      "sustained_throughput_img_s": 18328.911740253676,
+      "total_timed_seconds": 0.4364689029753208
+    },
+    "comparison": {
+      "speedup": 2.4591258450786975,
+      "latency_reduction_pct": 59.335143339604166,
+      "throughput_improvement_pct": 163.69466900033544
+    }
+  }
+}

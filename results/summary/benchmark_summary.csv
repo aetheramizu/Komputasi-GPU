@@ -1,0 +1,5 @@
+regime,batch_size,implementation,median_ms,mean_ms,std_ms,iqr_ms,min_ms,max_ms,throughput_img_s,throughput_type,speedup_vs_baseline,latency_reduction_pct,throughput_improvement_pct
+single_image,1,pytorch_eager,0.575905,0.597162,0.174654,0.059581,0.516645,3.189389,1736.3962,derived_single_image_reciprocal,1.0,0.0,0.0
+single_image,1,onnxruntime_cpu,0.095181,0.113884,0.072834,0.01386,0.0902,1.18369,10506.3443,derived_single_image_reciprocal,6.0507,83.4729,505.0661
+batch_inference,32,pytorch_eager,4.187978,4.602017,1.377751,0.272462,4.038477,12.995358,6950.8086,sustained_batch_throughput,1.0,0.0,0.0
+batch_inference,32,onnxruntime_cpu,1.703035,1.744578,0.130842,0.071801,1.633855,2.496463,18328.9117,sustained_batch_throughput,2.4591,59.3351,163.6947

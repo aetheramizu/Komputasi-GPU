@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+artifacts/*.pt
+artifacts/*.onnx
+*.zip
+report/03_naskah_presentasi.docx
+report/04_persiapan_tanya_jawab.docx
+.DS_Store
